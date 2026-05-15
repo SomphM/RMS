@@ -11,6 +11,8 @@ USING (VALUES
   ('admin', 'reports',     1, 1, 1)
 ) AS s([Role],[Module],[CanView],[CanUpload],[CanApprove])
 ON t.[Role] = s.[Role] AND t.[Module] = s.[Module]
+WHEN MATCHED THEN
+  UPDATE SET CanView=s.[CanView], CanUpload=s.[CanUpload], CanApprove=s.[CanApprove]
 WHEN NOT MATCHED THEN
   INSERT ([Role],[Module],[CanView],[CanUpload],[CanApprove])
   VALUES (s.[Role], s.[Module], s.[CanView], s.[CanUpload], s.[CanApprove]);

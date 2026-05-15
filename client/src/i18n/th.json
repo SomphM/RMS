@@ -145,6 +145,26 @@
     "top15Note":      "กราฟแสดง 15 อันดับแรกตามยอดปัจจุบัน",
     "chartTitle":     "ยอด SIM ปัจจุบันตามพนักงานขาย"
   },
+  "provinces": {
+    "attapu":             "อัตตะปือ",
+    "bokeo":              "บ่อแก้ว",
+    "bolikhamxai":        "บอลิคำไซ",
+    "champasak":          "จำปาสัก",
+    "houaphan":           "หัวพัน",
+    "khammouan":          "คำม่วน",
+    "louangNamtha":       "หลวงน้ำทา",
+    "louangphrabang":     "หลวงพระบาง",
+    "oudomxai":           "อุดมไซ",
+    "phongsali":          "ผ้งสาลี",
+    "saravan":            "สาละวัน",
+    "savannakhet":        "สะหวันนะเขต",
+    "vientiane":          "เวียงจันทน์",
+    "vientianePrefecture":"นครหลวงเวียงจันทน์",
+    "xaignabouri":        "ไซยะบุรี",
+    "xaisomboun":         "ไซสมบูน",
+    "xekong":             "เซกอง",
+    "xiangkhoang":        "เชียงขวาง"
+  },
   "common": {
     "loading":           "กำลังโหลด...",
     "save":              "บันทึก",

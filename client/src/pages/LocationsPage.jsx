@@ -8,6 +8,27 @@ import { TableSkeleton } from '../components/ui/Skeleton';
 import EmptyState from '../components/ui/EmptyState';
 import ConfirmDialog from '../components/ui/ConfirmDialog';
 
+const LAO_PROVINCES = [
+  { value: 'Attapu',                key: 'attapu'              },
+  { value: 'Bokeo',                 key: 'bokeo'               },
+  { value: 'Bolikhamxai',           key: 'bolikhamxai'         },
+  { value: 'Champasak',             key: 'champasak'           },
+  { value: 'Houaphan',              key: 'houaphan'            },
+  { value: 'Khammouan',             key: 'khammouan'           },
+  { value: 'Louang Namtha',         key: 'louangNamtha'        },
+  { value: 'Louangphrabang',        key: 'louangphrabang'      },
+  { value: 'Oudômxai',              key: 'oudomxai'            },
+  { value: 'Phôngsali',             key: 'phongsali'           },
+  { value: 'Saravan',               key: 'saravan'             },
+  { value: 'Savannakhét',           key: 'savannakhet'         },
+  { value: 'Vientiane',             key: 'vientiane'           },
+  { value: 'Vientiane [prefecture]',key: 'vientianePrefecture' },
+  { value: 'Xaignabouri',           key: 'xaignabouri'         },
+  { value: 'Xaisômboun',            key: 'xaisomboun'          },
+  { value: 'Xékong',                key: 'xekong'              },
+  { value: 'Xiangkhoang',           key: 'xiangkhoang'         },
+];
+
 function EditModal({ loc, onClose, onSaved }) {
   const { t } = useTranslation();
   const toast = useToast();
@@ -66,7 +87,12 @@ function EditModal({ loc, onClose, onSaved }) {
             </div>
             <div>
               <label className="label">{t('locations.province')}</label>
-              <input className="input" value={form.Province} onChange={e => set('Province', e.target.value)} />
+              <select className="input" value={form.Province} onChange={e => set('Province', e.target.value)}>
+                <option value="">—</option>
+                {LAO_PROVINCES.map(p => (
+                  <option key={p.value} value={p.value}>{t(`provinces.${p.key}`)}</option>
+                ))}
+              </select>
             </div>
             <div>
               <label className="label">{t('locations.limit')}</label>

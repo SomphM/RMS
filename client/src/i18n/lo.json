@@ -145,6 +145,26 @@
     "top15Note":      "ກຣາຟສະແດງ 15 ອັນດັບທຳອິດຕາມຍອດປັດຈຸບັນ",
     "chartTitle":     "ຍອດ SIM ປັດຈຸບັນຕາມພະນັກງານຂາຍ"
   },
+  "provinces": {
+    "attapu":             "ອັດຕະປື",
+    "bokeo":              "ບໍ່ແກ້ວ",
+    "bolikhamxai":        "ບໍລິຄຳໄຊ",
+    "champasak":          "ຈຳປາສັກ",
+    "houaphan":           "ຫົວພັນ",
+    "khammouan":          "ຄຳມ່ວນ",
+    "louangNamtha":       "ຫຼວງນ້ຳທາ",
+    "louangphrabang":     "ຫຼວງພະບາງ",
+    "oudomxai":           "ອຸດົມໄຊ",
+    "phongsali":          "ຜົ້ງສາລີ",
+    "saravan":            "ສາລະວັນ",
+    "savannakhet":        "ສະຫວັນນະເຂດ",
+    "vientiane":          "ວຽງຈັນ",
+    "vientianePrefecture":"ນະຄອນຫຼວງວຽງຈັນ",
+    "xaignabouri":        "ໄຊຍະບູລີ",
+    "xaisomboun":         "ໄຊສົມບູນ",
+    "xekong":             "ເຊກອງ",
+    "xiangkhoang":        "ຊຽງຂວາງ"
+  },
   "common": {
     "loading":           "ກຳລັງໂຫຼດ...",
     "save":              "ບັນທຶກ",

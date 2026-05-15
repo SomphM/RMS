@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 
 const LANGUAGES = [
-  { code: 'lo', flag: '🇱🇦', label: 'ລາວ' },
-  { code: 'th', flag: '🇹🇭', label: 'ไทย' },
-  { code: 'en', flag: '🇬🇧', label: 'EN' },
+  { code: 'lo', flag: '🇱🇦' },
+  { code: 'th', flag: '🇹🇭' },
+  { code: 'en', flag: '🇬🇧' },
 ];
 
 // dark prop: true on dark backgrounds (login page), false on light backgrounds
@@ -17,16 +17,16 @@ const LanguageSwitcher = ({ dark = false }) => {
 
   return (
     <div className="flex items-center gap-1">
-      {LANGUAGES.map(({ code, flag, label }) => (
+      {LANGUAGES.map(({ code, flag }) => (
         <button
           key={code}
           onClick={() => i18n.changeLanguage(code)}
-          title={label}
+          title={code.toUpperCase()}
           className={`px-2 py-1 rounded text-sm transition-colors ${
             current === code ? 'bg-blue-600 text-white font-semibold' : inactiveClass
           }`}
         >
-          {flag} {label}
+          {flag} {code}
         </button>
       ))}
     </div>

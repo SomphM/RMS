@@ -31,10 +31,36 @@ const C = { NO:0, MSISDN:1, IMSI:2, ICCID:3, BOX:4, TYPE_SIM:5, ISSUE_DATE:6, IS
 
 const str = (v) => String(v ?? '').trim();
 
+// Expected keywords in header row (row index 3), one per required column index
+const REQUIRED_HEADERS = {
+  1: 'msisd',        // MSISDN column
+  2: 'imsi',         // IMSI column
+  3: 'iccid',        // ICCID column
+  5: 'type sim',     // Type Sim column
+  7: 'issued to',    // Issued To Name column
+  9: 'srf',          // SRF No column
+};
+
 const parseXlsx = (buffer) => {
-  const wb   = XLSX.read(buffer, { type:'buffer', cellDates:true });
+  const wb = XLSX.read(buffer, { type:'buffer', cellDates:true });
+
+  if (wb.SheetNames.length !== 1) {
+    throw Object.assign(new Error(`File must contain exactly 1 sheet (found ${wb.SheetNames.length})`), { status: 400 });
+  }
+
   const ws   = wb.Sheets[wb.SheetNames[0]];
   const rows = XLSX.utils.sheet_to_json(ws, { header:1, defval:'' });
+
+  const headerRow = rows[3] ?? [];
+  const missing = Object.entries(REQUIRED_HEADERS)
+    .filter(([col, keyword]) => !str(headerRow[col]).toLowerCase().includes(keyword))
+    .map(([, keyword]) => keyword);
+  if (missing.length) {
+    throw Object.assign(
+      new Error(`File format does not match SRF template. Missing or misplaced columns: ${missing.join(', ')}`),
+      { status: 400 }
+    );
+  }
 
   // Rows 0-2: metadata   Row 3: headers   Row 4+: data
   const metaRows  = rows.slice(0, 3);
@@ -170,7 +196,7 @@ const upload = async (req, res) => {
 
   } catch (err) {
     console.error('movement/upload:', err.message);
-    res.status(500).json({ message: err.message || 'Server error' });
+    res.status(err.status || 500).json({ message: err.message || 'Server error' });
   }
 };
 

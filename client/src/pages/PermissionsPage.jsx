@@ -50,7 +50,7 @@ export default function PermissionsPage() {
         }
         setMatrix(m);
       })
-      .catch(() => toast(t('common.errorLoad'), 'error'))
+      .catch(e => toast(e.response?.data?.message || t('common.errorLoad'), 'error'))
       .finally(() => setLoading(false));
   }, []);
 

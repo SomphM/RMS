@@ -145,6 +145,26 @@
     "top15Note":      "Bar chart shows top 15 by current holding",
     "chartTitle":     "Current SIM Holding by Sale"
   },
+  "provinces": {
+    "attapu":             "Attapu",
+    "bokeo":              "Bokeo",
+    "bolikhamxai":        "Bolikhamxai",
+    "champasak":          "Champasak",
+    "houaphan":           "Houaphan",
+    "khammouan":          "Khammouan",
+    "louangNamtha":       "Louang Namtha",
+    "louangphrabang":     "Louangphrabang",
+    "oudomxai":           "Oudômxai",
+    "phongsali":          "Phôngsali",
+    "saravan":            "Saravan",
+    "savannakhet":        "Savannakhét",
+    "vientiane":          "Vientiane",
+    "vientianePrefecture":"Vientiane [prefecture]",
+    "xaignabouri":        "Xaignabouri",
+    "xaisomboun":         "Xaisômboun",
+    "xekong":             "Xékong",
+    "xiangkhoang":        "Xiangkhoang"
+  },
   "common": {
     "loading":           "Loading...",
     "save":              "Save",
