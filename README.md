@@ -1,6 +1,6 @@
 # RMS — Resource Management System
 
-ລະບົບຄຸ້ມຄອງຊັບພະຍາກອນ (SIM Card Tracking) ສຳລັບ Unitel Laos
+ລະບົບຄຸ້ມຄອງຊັບພະຍາກອນ (SIM Card Tracking) ສຳລັບ Laos
 
 ---
 
